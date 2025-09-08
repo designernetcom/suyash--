@@ -197,7 +197,7 @@ h6, .body__overlay {
   --rs-white: #FFFFFF;
   --rs-black: #1F1F1F;
   --rs-light: #eee;
-  --rs-theme-orange: #EA5501;
+  --rs-theme-orange: #8b070e;
   --rs-theme-red: #8b070e;
   --rs-theme-blue: #005EB8;
   --rs-theme-light-blue: #0D80CE;
@@ -691,7 +691,7 @@ h4,
   h4,
   .h4 {
     font-size: 22px;
-            margin-top: -130px;
+            /* margin-top: -130px; */
   }
 }
 h4.medium,
@@ -934,8 +934,8 @@ textarea:focus {
 }
 @media only screen and (max-width: 767px) {
   .section-space {
-    padding-top: 70px;
-        padding-bottom: 50px;
+   padding-top: 40px;
+   padding-bottom: 5px;
   }
 }
 
@@ -1001,7 +1001,7 @@ textarea:focus {
 }
 @media only screen and (max-width: 767px), only screen and (max-width: 575px) {
   .section-space-bottom {
-    padding-bottom: 70px;
+    padding-bottom: 15px;
   }
 }
 
@@ -2242,7 +2242,7 @@ textarea:focus {
   color: var(--rs-theme-orange);
 }
 .offcanvas-area .mean-container .mean-nav ul li a.active {
-  color: var(--rs-theme-orange);
+  color: #8b070e;
 }
 .offcanvas-area.has-theme-red .offcanvas-close {
   background: var(--rs-theme-red);
@@ -2696,7 +2696,7 @@ textarea:focus {
   transition: all 0.3s ease-out 0s;
 }
 .offcanvas-contact-icon svg {
-  width: 15px;
+  width: 40px;
   height: 15px;
 }
 .offcanvas-contact-icon svg path {
@@ -2727,7 +2727,7 @@ textarea:focus {
 .offcanvas-close {
   width: 45px;
   height: 45px;
-  background: var(--rs-theme-orange);
+  background: #bc222a;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -2938,7 +2938,7 @@ textarea:focus {
 @media only screen and (max-width: 767px) {
   .rs-breadcrumb-one {
     padding-top: 120px;
-    padding-bottom: 120px;
+    padding-bottom: 50px;
   }
 }
 .rs-breadcrumb-one .rs-breadcrumb-bg.bg-black {
@@ -2957,7 +2957,8 @@ textarea:focus {
 }
 @media only screen and (max-width: 575px) {
   .rs-breadcrumb-one .rs-breadcrumb-bg {
-    background-position: center left;
+    /* background-position: center left; */
+    width: 100%;
   }
 }
 .rs-breadcrumb-one .rs-breadcrumb-title {
@@ -10974,7 +10975,7 @@ font-size: 22px;
 }
 @media only screen and (max-width: 767px) {
   .rs-footer-two.has-space > .rs-footer-top {
-    padding: 0 0 70px;
+    padding: 0 0 40px;
   }
 }
 .rs-footer-two .rs-footer-top {
@@ -11019,7 +11020,7 @@ font-size: 22px;
 }
 .rs-footer-two .rs-footer-widget-description {
   color: var(--rs-text-secondary);
-  margin-bottom: 40px;
+  margin-bottom: 5px;
 }
 .rs-footer-two .descrip {
   color: var(--rs-text-secondary);
@@ -11112,6 +11113,7 @@ font-size: 22px;
 @media only screen and (max-width: 1199px) {
   .rs-footer-two .footer-2-col-1 {
     margin-inline-end: 0px;
+    margin-top: -150px;
   }
 }
 .rs-footer-two .footer-2-col-3 {
@@ -17101,7 +17103,10 @@ width: 110%;
 }
 @media only screen and (max-width: 1366px) {
   .rs-services-four .rs-services-wrapper {
-    padding-inline-end: 0px;
+padding-inline-end: 0px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+        margin-bottom: -40px;
   }
 }
 .rs-services-four .rs-section-title {
@@ -20385,7 +20390,7 @@ width: 110%;
 }
 @media only screen and (max-width: 767px) {
   .rs-contact-seven {
-    padding-bottom: 70px;
+    padding-bottom: 0px;
   }
 }
 .rs-contact-seven .rs-contact-form {
@@ -20411,7 +20416,8 @@ width: 110%;
 }
 @media only screen and (max-width: 767px) {
   .rs-contact-seven .rs-contact-form {
-    margin-bottom: 0px;
+    margin-bottom: -70px;
+        margin-top: 0px;
   }
 }
 .rs-contact-seven .rs-contact-form .descrip {
