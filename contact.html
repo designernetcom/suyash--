@@ -96,9 +96,24 @@
                                     </ul> -->
                                 </li>
                                 <!-- about menu -->
-                                <li class="menu-item">
+                                <!-- <li class="menu-item">
                                     <a href="about.html">About</a>
                                     
+                                </li> -->
+                                <li class="menu-item">
+                                    <a href="#">About</a>
+                                    <ul class="mega-menu mega-grid">
+                                        <!-- <li>
+                                            <a href="#" class="title">Elements Layout</a> -->
+                                            <ul>
+                                                <li><a href="about.html">About Us</a></li>
+                                                <li><a href="certificate.html">Certificate</a></li>
+                                                <!-- <li><a href="uvcell.html">UV Cell</a></li>
+                                                <li><a href="damper.html">Damper</a></li> -->
+                                                <!-- <li><a href="elements-gsap.html">GSAP</a></li> -->
+                                            </ul>
+                                        <!-- </li> -->
+                                    </ul>
                                 </li>
                                 <!-- page menu -->
                                 <!-- <li class="menu-item">
@@ -145,29 +160,26 @@
                                         </li>
                                     </ul> -->
                                 <!-- </li> -->
-                                
                                 <!-- elements menu -->
-                                <li class="has-mega-menu menu-item">
-                                    <a href="products.html">Products</a>
-                                    <!-- <ul class="mega-menu mega-grid">
-                                        <li>
-                                            <a href="#" class="title">Elements Layout</a>
-                                            <ul>
-                                                <li><a href="elements-features.html">Features</a></li>
-                                                <li><a href="elements-advance-tab.html">Advance Tab</a></li>
-                                                <li><a href="elements-work-process.html">Work Process</a></li>
-                                                <li><a href="elements-counter.html">Counter</a></li>
-                                                <li><a href="elements-gsap.html">GSAP</a></li>
+                               <li class="menu-item">
+                                    <a href="#">Our Products</a> 
+                             <ul class="submenu last-children">
+                                        <li class=" has-arrow">
+                                            <a href="#">Control Panel</a>
+                                            <ul class="submenu">
+                                                <li><a href="">MCC Panel</a></li>
+                                                <li><a href="">PLC Panel</a></li>
                                             </ul>
                                         </li>
-                                       
-                                       
-                                    </ul> -->
+                                        <li><a href="gascontroller.html">Gas Controller</a></li>
+                                                <li><a href="oilcontroller.html">Oil Controller</a></li>
+                                                <li><a href="uvcell.html">UV Cell</a></li>
+                                                <li><a href="damper.html">Damper</a></li>
+                                      
+                                    </ul> 
                                 </li>
-                                 <li class="menu-item">
-                                    <a href="ourcustomers.html">Our Customers</a>
-                                    
-                                </li>
+
+                                
 
                                 <!-- <li class="menu-item-has-children">
                                     <a href="javascript:void(0)">Blog</a>
@@ -180,6 +192,10 @@
                                         </li>
                                     </ul>
                                 </li> -->
+                                <li class="menu-item">
+                                    <a href="ourcustomers.html">Our Customers</a>
+                                    
+                                </li>
                                 <li class="menu-item">
                                     <a href="contact.html">Contact</a>
                                     
@@ -332,10 +348,11 @@
                         <h4 class="offcanvas-title-meta">Subscribe & Follow</h4>
                         <ul>
                             <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="https://wa.me/919763507028" target="_blank"><i class="fab fa-whatsapp"></i></a></li>
                             <!-- <li><a href="#"><i class="fab fa-twitter"></i></a></li>
                             <li><a href="#"><i class="fab fa-youtube"></i></a></li> -->
-                            <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
-                            <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                            <li><a href="https://in.linkedin.com/in/suyash-automation-and-controls-9a2467299?trk=people-guest_people_search-card"><i class="fab fa-linkedin"></i></a></li>
+                            <li><a href="https://www.instagram.com/suyashautomation/"><i class="fab fa-instagram"></i></a></li>
                         </ul>
                     </div>
                 </div>
@@ -426,7 +443,9 @@
                                     <button type="submit" class="rs-btn has-theme-orange">Send Message</button>
                                 </div>
                             </div>
+                            
                         </div>
+                        <p id="check1"></p> <!-- error / success message -->
                     </form>
 
                     <!-- ✅ Messages -->
@@ -438,133 +457,125 @@
 </section>
 
 <!-- ✅ jQuery -->
-<!-- ✅ jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<!-- ✅ SweetAlert2 -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 <script type="text/javascript">
-$(document).ready(function () {
-    $('#contact-form').submit(function (e) {
-        e.preventDefault();
+  $(document).ready(function () {
+    $('#myForm').submit(function (e) {
+      e.preventDefault();
 
-        var name = $('#name').val().trim();
-        var email = $('#email').val().trim();
-        var phone = $('#phone').val().trim();
-        var message = $('#message').val().trim();
+      // Get values
+      var name = $('#name').val().trim();
+      var email = $('#email').val().trim();
+      var phone = $('#phone').val().trim();
+      var message = $('#message').val().trim();
 
-        var name_regex = /^[a-zA-Z\s]*$/;
-        var email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      // Regex patterns
+      var name_regex = /^[a-zA-Z\s]+$/;
+      var email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (phone === "") {
-            Swal.fire({
-                icon: 'warning',
-                title: 'Missing Phone',
-                text: 'Please enter your phone number.',
-                timer: 2000,
-                showConfirmButton: false
-            });
-            $("#phone").focus();
-            return false;
-        }
-
-        if (!name.match(name_regex) || name === "") {
-            Swal.fire({
-                icon: 'warning',
-                title: 'Invalid Name',
-                text: 'Please enter a valid name (letters and spaces only).',
-                timer: 2000,
-                showConfirmButton: false
-            });
-            $("#name").focus();
-            return false;
-        }
-
-        if (!email.match(email_regex) || email === "") {
-            Swal.fire({
-                icon: 'warning',
-                title: 'Invalid Email',
-                text: 'Please enter a valid email address.',
-                timer: 2000,
-                showConfirmButton: false
-            });
-            $("#email").focus();
-            return false;
-        }
-
-        if (message === "") {
-            Swal.fire({
-                icon: 'warning',
-                title: 'Empty Message',
-                text: 'Please enter your message.',
-                timer: 2000,
-                showConfirmButton: false
-            });
-            $("#message").focus();
-            return false;
-        }
-
-        // Change button text to "Sending..."
-        var submitBtn = $('#contact-form button[type=submit]');
-        var originalText = submitBtn.text();
-        submitBtn.prop('disabled', true).text('Sending...');
-
-        var form = $('#contact-form')[0];
-        var formData = new FormData(form);
-
-        $.ajax({
-            url: "contact_valid.php",
-            type: "POST",
-            data: formData,
-            contentType: false,
-            cache: false,
-            processData: false,
-            success: function (data) {
-                if (data === 'sent') {
-                    submitBtn.prop('disabled', false).text('Sent');
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Message Sent!',
-                        text: 'Thank you for reaching out to us.',
-                        timer: 3000,
-                        showConfirmButton: false
-                    });
-                    $("#contact-form").get(0).reset();
-                    setTimeout(function () {
-                        submitBtn.text(originalText);
-                    }, 3000);
-                } else {
-                    submitBtn.prop('disabled', false).text('Retry');
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Submission Failed',
-                        text: data,
-                        timer: 3000,
-                        showConfirmButton: false
-                    });
-                    setTimeout(function () {
-                        submitBtn.text(originalText);
-                    }, 3000);
-                }
-            },
-            error: function () {
-                submitBtn.prop('disabled', false).text('Retry');
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error',
-                    text: 'Something went wrong. Please try again.',
-                    timer: 3000,
-                    showConfirmButton: false
-                });
-                setTimeout(function () {
-                    submitBtn.text(originalText);
-                }, 3000);
-            }
+      // === VALIDATION ===
+      if (name === "" || !name.match(name_regex)) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Invalid Name',
+          text: 'Please enter a valid name (letters only).',
+          timer: 2000,
+          showConfirmButton: false
         });
-
+        $("#name").focus();
         return false;
+      }
+
+      if (email === "" || !email.match(email_regex)) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Invalid Email',
+          text: 'Please enter a valid email address.',
+          timer: 2000,
+          showConfirmButton: false
+        });
+        $("#email").focus();
+        return false;
+      }
+
+      if (phone === "") {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Missing Phone',
+          text: 'Please enter your phone number.',
+          timer: 2000,
+          showConfirmButton: false
+        });
+        $("#phone").focus();
+        return false;
+      }
+
+      if (message === "") {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Empty Message',
+          text: 'Please enter your message.',
+          timer: 2000,
+          showConfirmButton: false
+        });
+        $("#message").focus();
+        return false;
+      }
+
+      // === BUTTON LOADING STATE ===
+      var $btn = $('#btn_submit');
+      $btn.prop('disabled', true).text('Sending...');
+
+      // === AJAX SUBMISSION ===
+      var formData = new FormData($('#myForm')[0]);
+
+      $.ajax({
+        url: "contact_valid.php", // your PHP file
+        type: "POST",
+        data: formData,
+        contentType: false,
+        processData: false,
+        success: function (response) {
+          if (response.trim() === 'sent') {
+            Swal.fire({
+              icon: 'success',
+              title: 'Message Sent!',
+              text: 'Thank you for reaching out to us.',
+              timer: 3000,
+              showConfirmButton: false
+            });
+            $("#myForm")[0].reset();
+            $btn.text('Sent');
+          } else {
+            Swal.fire({
+              icon: 'error',
+              title: 'Failed',
+              text: response,
+              timer: 3000,
+              showConfirmButton: false
+            });
+            $btn.text('Retry');
+          }
+        },
+        error: function () {
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Something went wrong. Please try again later.',
+            timer: 3000,
+            showConfirmButton: false
+          });
+          $btn.text('Retry');
+        },
+        complete: function () {
+          setTimeout(function () {
+            $btn.prop('disabled', false).text('Send Message');
+          }, 3000);
+        }
+      });
+
+      return false;
     });
-});
+  });
 </script>
 
 
@@ -636,8 +647,8 @@ $(document).ready(function () {
                                         <ul>
                                             <li> <a href="index.html">Home</a> </li>
                                             <li><a href="about.html">About</a></li>
-                                            <!-- <li><a href="services.html">Services</a></li> -->
-                                            <li><a href="products.html">Products</a></li>
+                                            <li><a href="certificate.html">Certificate</a></li>
+                                            <li><a href="gascontroller.html">Our Products</a></li>
                                             <li><a href="ourcustomers.html">Our Customers</a></li>
                                             <li><a href="contact.html">Contact</a></li>
                                             <!-- <li><a href="#">Services</a></li>
@@ -686,8 +697,9 @@ $(document).ready(function () {
                                     <div class="rs-footer-widget-social">
                                         <div class="rs-theme-social has-theme-red">
                                             <a href="#"><i class="ri-facebook-fill"></i></a>
-                                            <a href="#"><i class="ri-linkedin-fill"></i></a>
-                                            <a href="#"><i class="ri-instagram-line"></i></a>
+                                            <a href="https://wa.me/919763507028" target="_blank"><i class="ri-whatsapp-line"></i></a>
+                                            <a href="https://in.linkedin.com/in/suyash-automation-and-controls-9a2467299?trk=people-guest_people_search-card"><i class="ri-linkedin-fill"></i></a>
+                                            <a href="https://www.instagram.com/suyashautomation/"><i class="ri-instagram-line"></i></a>
                                         </div>
                                     </div>
                                 </div>
